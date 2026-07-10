@@ -1,0 +1,356 @@
+/* 全局样式 */
+:root {
+  --gongyuan-dark: #2C1810;
+  --gongyuan-brown: #3D2817;
+  --gongyuan-gold: #DAA520;
+  --gongyuan-yellow: #FFD700;
+  --gongyuan-green: #4CAF50;
+  --gongyuan-light: #D4C4A8;
+  --gongyuan-gray: #8B7355;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'STKaiti', 'KaiTi', serif;
+  background-color: var(--gongyuan-dark);
+  color: var(--gongyuan-light);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+#app {
+  max-width: 600px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 20px;
+  padding-bottom: 100px;
+}
+
+.hidden { display: none !important; }
+
+/* 按钮 */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.2s, opacity 0.2s;
+  font-family: inherit;
+}
+.btn:active { transform: scale(0.98); opacity: 0.9; }
+.btn-primary { background: linear-gradient(90deg, var(--gongyuan-gold), var(--gongyuan-yellow)); color: var(--gongyuan-dark); }
+.btn-success { background: linear-gradient(90deg, var(--gongyuan-green), #8BC34A); color: #fff; }
+
+/* 页面头部 */
+.page-header { text-align: center; margin-bottom: 30px; padding-top: 20px; }
+.page-title { font-size: 28px; font-weight: bold; color: var(--gongyuan-gold); margin-bottom: 6px; }
+.page-title-lg { font-size: 28px; font-weight: bold; color: var(--gongyuan-gold); margin-bottom: 6px; }
+.page-subtitle { font-size: 14px; color: var(--gongyuan-gray); }
+
+/* Logo */
+.logo {
+  width: 80px; height: 80px;
+  background: #B22222; color: #FFF8DC;
+  font-size: 36px; font-family: 'STKaiti', 'KaiTi', serif;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px; margin: 0 auto 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* 徽章计数器 */
+.badge-counter {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(44,24,16,0.5); padding: 8px 16px;
+  border-radius: 25px; border: 1px solid rgba(218,165,32,0.3);
+  margin-top: 12px;
+}
+.badge-counter .badge-num { font-size: 16px; font-weight: bold; color: var(--gongyuan-gold); }
+
+/* 底部导航 */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 600px;
+  height: 70px; background: var(--gongyuan-dark);
+  border-top: 1px solid rgba(218,165,32,0.2);
+  display: flex; justify-content: space-around; align-items: center;
+  z-index: 100;
+}
+.nav-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: 8px 20px; }
+.nav-icon { font-size: 24px; }
+.nav-text { font-size: 12px; color: var(--gongyuan-gray); margin-top: 2px; }
+.nav-item.active .nav-text { color: var(--gongyuan-gold); }
+
+/* 进度条 */
+.progress-bar { height: 6px; background: rgba(44,24,16,0.5); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--gongyuan-gold), var(--gongyuan-yellow)); border-radius: 3px; transition: width 0.5s; }
+.progress-text { font-size: 12px; color: var(--gongyuan-gray); }
+
+.footer-text { text-align: center; font-size: 12px; color: var(--gongyuan-gray); margin-top: 30px; }
+.link { color: var(--gongyuan-gold); cursor: pointer; text-decoration: underline; }
+
+/* ===== 首页 ===== */
+.intro-page { display: flex; flex-direction: column; justify-content: center; }
+.letter-card {
+  background: rgba(255,248,220,0.95); border-radius: 16px;
+  padding: 30px; margin-bottom: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3); color: var(--gongyuan-brown);
+}
+.letter-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.stamp {
+  width: 60px; height: 60px; background: #B22222; color: #FFF8DC;
+  font-size: 24px; font-family: 'STKaiti','KaiTi',serif;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px; transform: rotate(-15deg);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.date { font-size: 14px; color: var(--gongyuan-gray); font-family: 'STKaiti','KaiTi',serif; }
+.letter-body { font-family: 'STKaiti','KaiTi',serif; line-height: 1.8; }
+.letter-title { text-align: center; margin-bottom: 20px; color: var(--gongyuan-dark); font-size: 20px; }
+.letter-body p { font-size: 16px; margin-bottom: 12px; text-indent: 32px; }
+.letter-body p.signature { text-align: right; text-indent: 0; }
+.letter-footer { margin-top: 30px; text-align: center; }
+.decorative-line { width: 100px; height: 1px; background: linear-gradient(90deg, transparent, var(--gongyuan-gray), transparent); margin: 0 auto 10px; }
+.letter-footer span { font-size: 12px; color: var(--gongyuan-gray); font-family: 'STKaiti','KaiTi',serif; }
+.start-section { text-align: center; }
+.btn-hint { font-size: 12px; color: var(--gongyuan-gray); margin-top: 10px; }
+.continue-hint { font-size: 14px; color: var(--gongyuan-gray); margin-top: 16px; }
+
+/* ===== 关卡概览 ===== */
+.modules-list { display: flex; flex-direction: column; gap: 16px; }
+.module-card { background: rgba(61,40,23,0.6); border-radius: 16px; border: 1px solid rgba(218,165,32,0.2); padding: 16px; }
+.module-card.completed { border-color: rgba(76,175,80,0.5); }
+.module-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; cursor: pointer; }
+.module-info { display: flex; align-items: center; }
+.module-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: bold; margin-right: 12px;
+  background: rgba(218,165,32,0.2); color: var(--gongyuan-gold);
+}
+.module-icon.done { background: rgba(76,175,80,0.2); color: var(--gongyuan-green); }
+.module-name { font-size: 16px; font-weight: bold; color: var(--gongyuan-light); }
+.module-subtitle { font-size: 12px; color: var(--gongyuan-gray); }
+.arrow { color: var(--gongyuan-gray); font-size: 12px; }
+.levels-list { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(218,165,32,0.2); }
+.level-item {
+  display: flex; align-items: center; padding: 12px;
+  border-radius: 10px; margin-bottom: 8px;
+  background: rgba(44,24,16,0.3); cursor: pointer;
+}
+.level-item.completed { background: rgba(76,175,80,0.1); border: 1px solid rgba(76,175,80,0.3); }
+.level-item.locked { opacity: 0.5; cursor: not-allowed; }
+.level-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: bold; margin-right: 12px;
+  background: rgba(218,165,32,0.2); color: var(--gongyuan-gold);
+}
+.level-icon.done { background: rgba(76,175,80,0.2); color: var(--gongyuan-green); }
+.level-icon.lock { background: rgba(44,24,16,0.5); color: var(--gongyuan-gray); }
+.level-info { flex: 1; }
+.level-title { font-size: 14px; font-weight: bold; color: var(--gongyuan-light); }
+.level-task { font-size: 11px; color: var(--gongyuan-gray); }
+.level-status { font-size: 16px; }
+
+/* ===== 游戏页面 ===== */
+.game-header { display: flex; align-items: center; margin-bottom: 20px; padding-top: 10px; }
+.game-back { color: var(--gongyuan-gold); cursor: pointer; font-size: 16px; }
+.game-title-section { flex: 1; text-align: center; }
+.game-level-title { font-size: 18px; font-weight: bold; color: var(--gongyuan-light); }
+.game-level-subtitle { font-size: 12px; color: var(--gongyuan-gray); }
+.game-progress { font-size: 14px; color: var(--gongyuan-gold); }
+
+.ai-assistant {
+  display: flex; align-items: flex-start;
+  background: rgba(61,40,23,0.6); border-radius: 12px;
+  padding: 14px; margin-bottom: 20px;
+}
+.ai-avatar { font-size: 28px; margin-right: 10px; }
+.ai-message { flex: 1; font-size: 14px; color: var(--gongyuan-light); line-height: 1.5; }
+
+.game-content { background: rgba(61,40,23,0.6); border-radius: 12px; padding: 20px; }
+
+/* 答题 */
+.quiz-question { font-size: 17px; color: var(--gongyuan-light); margin-bottom: 20px; line-height: 1.6; }
+.quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.quiz-option {
+  display: flex; align-items: center; padding: 12px;
+  background: rgba(44,24,16,0.5); border-radius: 10px;
+  border: 2px solid transparent; cursor: pointer;
+}
+.quiz-option.selected { border-color: var(--gongyuan-gold); background: rgba(218,165,32,0.1); }
+.quiz-option.correct { border-color: var(--gongyuan-green); background: rgba(76,175,80,0.1); }
+.quiz-option.wrong { border-color: #F44336; background: rgba(244,67,54,0.1); }
+.option-label {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(218,165,32,0.2); color: var(--gongyuan-gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: bold; margin-right: 10px; flex-shrink: 0;
+}
+.option-text { font-size: 14px; color: var(--gongyuan-light); }
+
+/* 拍照 */
+.photo-section { text-align: center; }
+.photo-container { position: relative; margin-bottom: 16px; }
+.target-photo { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
+.guide-lines { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+.guide-line-h { position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(218,165,32,0.5); }
+.guide-line-v { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(218,165,32,0.5); }
+.photo-hint { font-size: 14px; color: var(--gongyuan-gray); margin-bottom: 20px; }
+
+/* 匹配题 */
+.match-instruction { text-align: center; margin-bottom: 20px; }
+.match-instruction h3 { font-size: 18px; color: var(--gongyuan-gold); margin-bottom: 6px; }
+.match-instruction p { font-size: 13px; color: var(--gongyuan-gray); }
+.match-grid { display: flex; justify-content: space-around; margin-bottom: 20px; }
+.match-column { display: flex; flex-direction: column; gap: 12px; }
+.match-item {
+  padding: 12px 20px; border-radius: 10px;
+  text-align: center; font-size: 14px; border: 2px solid transparent; cursor: pointer;
+}
+.match-item.label { background: rgba(218,165,32,0.2); color: var(--gongyuan-gold); }
+.match-item.label.active { border-color: var(--gongyuan-gold); }
+.match-item.address { background: rgba(44,24,16,0.5); color: var(--gongyuan-light); }
+.match-item.address.selected { border-color: var(--gongyuan-gold); background: rgba(218,165,32,0.1); }
+.match-result { text-align: center; padding: 12px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
+.match-result.correct { background: rgba(76,175,80,0.1); color: var(--gongyuan-green); }
+.match-result.wrong { background: rgba(244,67,54,0.1); color: #F44336; }
+
+/* 打地鼠 */
+.whack-section { text-align: center; }
+.game-board { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 20px; }
+.target-hole {
+  width: 70px; height: 70px; border-radius: 50%;
+  background: rgba(44,24,16,0.8);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0.4; transition: all 0.3s; cursor: pointer;
+}
+.target-hole.active { opacity: 1; background: rgba(76,175,80,0.3); border: 2px solid var(--gongyuan-green); }
+.target-name { font-size: 11px; color: var(--gongyuan-light); }
+.score-board { display: flex; justify-content: center; align-items: center; gap: 10px; }
+.score-value { font-size: 20px; font-weight: bold; color: var(--gongyuan-gold); }
+
+/* 拼图 */
+.puzzle-section { text-align: center; }
+.puzzle-board { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+.puzzle-piece {
+  aspect-ratio: 1; background: rgba(44,24,16,0.8); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; font-weight: bold; color: var(--gongyuan-gold);
+  border: 2px solid rgba(218,165,32,0.3); cursor: pointer; transition: all 0.3s;
+}
+.puzzle-piece.completed { background: rgba(76,175,80,0.3); border-color: var(--gongyuan-green); }
+.puzzle-status { font-size: 14px; color: var(--gongyuan-gray); }
+
+/* 化学选择 */
+.chemical-question { font-size: 17px; color: var(--gongyuan-light); margin-bottom: 20px; }
+.chemical-options { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.chemical-option {
+  flex: 1; min-width: 120px; padding: 12px;
+  background: rgba(44,24,16,0.5); border-radius: 10px;
+  text-align: center; font-size: 14px; color: var(--gongyuan-light);
+  border: 2px solid transparent; cursor: pointer;
+}
+.chemical-option.selected { border-color: var(--gongyuan-gold); background: rgba(218,165,32,0.1); }
+.chemical-option.correct { border-color: var(--gongyuan-green); background: rgba(76,175,80,0.1); }
+.chemical-option.wrong { border-color: #F44336; background: rgba(244,67,54,0.1); }
+
+/* 效率排序 */
+.efficiency-title { text-align: center; font-size: 20px; color: var(--gongyuan-gold); margin-bottom: 6px; }
+.efficiency-hint { text-align: center; font-size: 13px; color: var(--gongyuan-gray); margin-bottom: 20px; }
+.efficiency-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.efficiency-item {
+  padding: 12px; background: rgba(44,24,16,0.5); border-radius: 10px;
+  border: 2px solid transparent; cursor: pointer; transition: all 0.3s;
+}
+.efficiency-item.selected { border-color: var(--gongyuan-gold); background: rgba(218,165,32,0.1); }
+.item-name { font-size: 14px; font-weight: bold; color: var(--gongyuan-light); margin-bottom: 4px; }
+.item-desc { font-size: 12px; color: var(--gongyuan-gray); }
+.efficiency-detail { background: rgba(44,24,16,0.5); border-radius: 10px; padding: 14px; }
+.efficiency-detail h4 { font-size: 15px; color: var(--gongyuan-gold); margin-bottom: 10px; }
+.detail-item { display: flex; flex-direction: column; padding: 8px 0; border-bottom: 1px solid rgba(218,165,32,0.1); }
+.detail-year { font-size: 13px; font-weight: bold; color: var(--gongyuan-gold); }
+.detail-name { font-size: 13px; color: var(--gongyuan-light); }
+.detail-text { font-size: 12px; color: var(--gongyuan-gray); line-height: 1.5; }
+
+/* ===== 碎片页 ===== */
+.fragments-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 30px; }
+.fragment-card { aspect-ratio: 1; border-radius: 12px; position: relative; overflow: hidden; }
+.fragment-card.collected { background: rgba(61,40,23,0.8); border: 1px solid rgba(218,165,32,0.5); }
+.fragment-card.locked { background: rgba(44,24,16,0.5); border: 1px solid rgba(139,115,85,0.3); }
+.fragment-content { padding: 14px; height: 100%; }
+.fragment-number { font-size: 28px; font-weight: bold; color: var(--gongyuan-gold); }
+.fragment-card.locked .fragment-number { color: var(--gongyuan-gray); }
+.fragment-name { font-size: 14px; font-weight: bold; color: var(--gongyuan-light); margin-top: 4px; }
+.fragment-card.locked .fragment-name { color: var(--gongyuan-gray); }
+.fragment-hint { font-size: 11px; color: var(--gongyuan-gray); margin-top: 4px; }
+.fragment-lock { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 40px; }
+.completion-section { background: rgba(61,40,23,0.8); border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 24px; border: 1px solid rgba(218,165,32,0.5); }
+.completion-icon { font-size: 50px; margin-bottom: 10px; }
+.completion-section h2 { font-size: 20px; color: var(--gongyuan-gold); margin-bottom: 6px; }
+.completion-section p { font-size: 14px; color: var(--gongyuan-gray); margin-bottom: 16px; }
+.complete-image { width: 100%; border-radius: 10px; }
+.progress-section { margin-top: 20px; }
+.progress-section .progress-text { text-align: center; margin-top: 8px; font-size: 14px; }
+
+/* ===== 收藏页 ===== */
+.section { margin-bottom: 30px; }
+.section-title { font-size: 18px; font-weight: bold; color: var(--gongyuan-light); margin-bottom: 16px; }
+.badges-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+.badge-item { aspect-ratio: 1; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.badge-item.collected { background: rgba(61,40,23,0.8); border: 1px solid rgba(218,165,32,0.5); }
+.badge-item.locked { background: rgba(44,24,16,0.5); border: 1px solid rgba(139,115,85,0.3); }
+.badge-emoji { font-size: 24px; }
+.badge-name { font-size: 9px; color: var(--gongyuan-light); text-align: center; margin-top: 2px; }
+.badge-item.locked .badge-name { color: var(--gongyuan-gray); }
+.badges-count { text-align: center; font-size: 14px; color: var(--gongyuan-gold); }
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.stat-item { background: rgba(61,40,23,0.8); border-radius: 12px; padding: 16px; text-align: center; border: 1px solid rgba(218,165,32,0.3); }
+.stat-value { font-size: 28px; font-weight: bold; color: var(--gongyuan-gold); }
+.stat-label { font-size: 12px; color: var(--gongyuan-gray); }
+
+/* 最终完成 */
+.final-section, .final-card {
+  background: rgba(76,175,80,0.1); border-radius: 16px; padding: 30px 20px;
+  text-align: center; border: 1px solid rgba(76,175,80,0.5); margin-bottom: 20px;
+}
+.final-icon, .final-trophy { font-size: 50px; margin-bottom: 10px; }
+.final-section h2, .final-card h1 { color: var(--gongyuan-green); margin-bottom: 10px; }
+.final-badge, .final-badge-count { font-size: 18px; color: var(--gongyuan-gold); margin-bottom: 10px; }
+.final-section p, .final-card p { font-size: 14px; color: var(--gongyuan-gray); line-height: 1.6; margin-bottom: 8px; }
+.final-prize { font-size: 14px !important; color: var(--gongyuan-gold) !important; }
+
+/* 模块过渡 */
+.transition-page { display: flex; align-items: center; justify-content: center; }
+.transition-card { background: rgba(61,40,23,0.8); border-radius: 16px; padding: 30px; text-align: center; border: 1px solid rgba(218,165,32,0.5); width: 100%; }
+.transition-icon { font-size: 50px; margin-bottom: 10px; }
+.transition-card h2 { color: var(--gongyuan-gold); margin-bottom: 12px; }
+.transition-message { font-size: 15px; color: var(--gongyuan-light); line-height: 1.6; margin-bottom: 20px; }
+
+/* 模态框 */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7); display: flex;
+  align-items: center; justify-content: center; z-index: 1000;
+}
+.success-modal, .failure-modal {
+  width: 85%; max-width: 340px; background: var(--gongyuan-brown);
+  border-radius: 16px; padding: 30px 20px; text-align: center;
+  border: 1px solid rgba(218,165,32,0.3);
+}
+.success-icon, .failure-icon { font-size: 50px; margin-bottom: 12px; }
+.success-modal h2 { color: var(--gongyuan-green); margin-bottom: 12px; }
+.failure-modal h2 { color: #F44336; margin-bottom: 8px; }
+.success-badge { font-size: 14px; color: var(--gongyuan-gold); margin-bottom: 20px; }
+.failure-modal p { font-size: 14px; color: var(--gongyuan-gray); margin-bottom: 20px; }
